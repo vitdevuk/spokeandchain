@@ -1,0 +1,6 @@
+# Local working files that must never go public
+.claude/
+_backup_before_video_20261213/
+*.bak
+Thumbs.db
+desktop.ini

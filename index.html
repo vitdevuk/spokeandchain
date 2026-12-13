@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spoke &amp; Chain | Bike repair workshop</title>
+  <meta name="description" content="Sample landing page for a fictional bike repair workshop. Hand-coded HTML, CSS and JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico?v=4" sizes="48x48">
+  <link rel="icon" href="favicon-64.png?v=4" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="favicon.png?v=4">
+  <meta name="darkreader-lock">
+  <link rel="stylesheet" href="styles.css?v=32">
+  <script>
+    // Sets the theme before the page paints, so a dark page does not flash white.
+    (function () {
+      var choice = "system";
+      try { choice = localStorage.getItem("spoke-theme") || "system"; } catch (error) {}
+      var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Spoke and Chain, home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="20" cy="20" r="3.5" fill="currentColor"/>
+        <path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      <span>Spoke &amp; Chain</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#steps">How it works</a>
+      <a href="#estimate">Price estimate</a>
+      <a class="nav-cta" href="#book">Book a repair</a>
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- One long London film stands still behind the page; the page is a dark grid sheet that scrolls over it. -->
+  <div class="bg-video site-bg" aria-hidden="true">
+    <video muted loop playsinline preload="none" poster="media/bg-london.jpg" data-src="media/bg-london.mp4"></video>
+  </div>
+
+  <main id="main">
+    <section class="hero has-video" data-track="1">
+      <div class="bg-video" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="media/poster-3.jpg" data-src="media/loop-3.mp4"></video>
+      </div>
+      <div class="hero-copy">
+        <p class="status" id="status" role="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Checking opening hours</span></p>
+        <h1>Drop it off today. Ride it home by Friday.</h1>
+        <p class="lead">A neighbourhood workshop for commuter, road and family bikes. Fixed prices, a text when it is ready, and no surprises on the bill.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">Book a repair</a>
+          <a class="btn btn-ghost" href="#estimate">Get a price estimate</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Typical turnaround</dt><dd>2 working days</dd></div>
+          <div><dt>Puncture repair</dt><dd>While you wait</dd></div>
+          <div><dt>Workmanship guarantee</dt><dd>90 days</dd></div>
+        </dl>
+      </div>
+
+      <div class="scene" id="scene" aria-hidden="true">
+        <div class="stage">
+          <article class="float-card ticket">
+            <p class="eyebrow">Job ticket 0412</p>
+            <p class="ticket-title">Full service, hybrid bike</p>
+            <ol class="progress">
+              <li class="done">Checked in</li>
+              <li class="done">Stripped and cleaned</li>
+              <li class="now">Brakes and gears</li>
+              <li>Test ride</li>
+            </ol>
+          </article>
+
+          <article class="float-card price">
+            <p class="eyebrow">Fixed price</p>
+            <p class="amount">£95</p>
+            <p class="small">Parts quoted before we fit them</p>
+          </article>
+
+          <article class="float-card ready">
+            <span class="tick">&#10003;</span>
+            <p>Ready to collect<br><span class="small">Text sent 16:40</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="with-sides">
+      <div class="side">
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-9.jpg" data-src="media/loop-9.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-10.jpg" data-src="media/loop-10.mp4"></video>
+        <a class="side-ad" href="#book"><span>Puncture repair</span><strong>£12</strong><span>Fixed while the kettle boils.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-11.jpg" data-src="media/loop-11.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-12.jpg" data-src="media/loop-12.mp4"></video>
+        <a class="side-ad" href="#book"><span>Gear tune</span><strong>£24</strong><span>Silent gears for Christmas.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-13.jpg" data-src="media/loop-13.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-14.jpg" data-src="media/loop-14.mp4"></video>
+        <a class="side-ad" href="#book"><span>Full service</span><strong>£95</strong><span>A present your bike will love.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-15.jpg" data-src="media/loop-15.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-16.jpg" data-src="media/loop-16.mp4"></video>
+        <a class="side-ad" href="#book"><span>Brake adjustment</span><strong>£20</strong><span>Stop safely on winter roads.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-17.jpg" data-src="media/loop-17.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-18.jpg" data-src="media/loop-18.mp4"></video>
+        <a class="side-ad" href="#book"><span>Vintage service</span><strong>from £25</strong><span>Old bikes, young at heart.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-1.jpg" data-src="media/loop-1.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-2.jpg" data-src="media/loop-2.mp4"></video>
+        <a class="side-ad" href="#book"><span>Hybrid hire</span><strong>£35 a day</strong><span>See the London lights.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-3.jpg" data-src="media/loop-3.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-4.jpg" data-src="media/loop-4.mp4"></video>
+        <a class="side-ad" href="#book"><span>Electric hire</span><strong>£50 a day</strong><span>Hills? What hills?</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-5.jpg" data-src="media/loop-5.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-6.jpg" data-src="media/loop-6.mp4"></video>
+        <a class="side-ad" href="#book"><span>Vintage hire</span><strong>£22 a day</strong><span>Ride a classic this December.</span></a>
+      </div>
+      <div class="mid">
+    <section class="section has-video mid-film" aria-label="London street">
+      <div class="bg-video" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="media/real-4.jpg" data-src="media/real-4.mp4"></video>
+      </div>
+    </section>
+
+    <div class="slogan"><p class="slogan-big">Merry Christmas! You are everything to us, and we are here for you.</p><p>Want a star from the sky? We will bring it to you by bicycle.</p></div>
+
+    <section class="section section-dark has-video" id="services" data-track="2">
+      <div class="bg-video" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="media/real-2.jpg" data-src="media/real-2.mp4"></video>
+      </div>
+      <div class="section-head">
+        <h2>What we fix</h2>
+        <p>Four fixed-price jobs cover most visits. Anything else, we quote before we start.</p>
+      </div>
+      <div class="cards">
+        <article class="card tilt reveal">
+          <div class="card-inner">
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14v10l7 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3>Puncture repair</h3>
+            <p>New inner tube fitted and the tyre checked for glass and thorns.</p>
+            <p class="card-meta"><strong>£12</strong><span>20 minutes</span></p>
+          </div>
+        </article>
+        <article class="card tilt reveal">
+          <div class="card-inner">
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34 24 10l14 24z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 20v7M24 31v.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3>Brake service</h3>
+            <p>Pads, cables and levers adjusted on rim or disc brakes, front and rear.</p>
+            <p class="card-meta"><strong>£20</strong><span>Same day</span></p>
+          </div>
+        </article>
+        <article class="card tilt reveal">
+          <div class="card-inner">
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M36.7 11.3l-4.2 4.2M15.5 32.5l-4.2 4.2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3>Gear tune</h3>
+            <p>Indexing set, chain measured for wear, cables lubricated.</p>
+            <p class="card-meta"><strong>£24</strong><span>Same day</span></p>
+          </div>
+        </article>
+        <article class="card tilt reveal featured">
+          <div class="card-inner">
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="31" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="35" cy="31" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 31l8-15h9l5 15M21 16l5 15H13M27 12h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Full service</h3>
+            <p>Every bearing, bolt and cable checked. Bike stripped, cleaned and rebuilt.</p>
+            <p class="card-meta"><strong>£95</strong><span>2 working days</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="slogan"><p class="slogan-big">Old or electric, every bike gets a place by our tree.</p><p>Your grandfather's roadster gets the same festive care as this year's e-bike.</p></div>
+
+    <section class="section price-block" id="prices">
+      <h2>Repair prices</h2>
+      <table class="hours">
+        <caption>Repairs, labour only (parts extra)</caption>
+        <tbody>
+            <tr><th scope="row">Puncture repair</th><td>£12</td></tr>
+            <tr><th scope="row">Puncture, e-bike front wheel</th><td>from £15</td></tr>
+            <tr><th scope="row">Puncture, e-bike rear wheel</th><td>from £20</td></tr>
+            <tr><th scope="row">New tyre fitted</th><td>£12</td></tr>
+            <tr><th scope="row">Brake adjustment</th><td>£20</td></tr>
+            <tr><th scope="row">Brake pads fitted, per wheel</th><td>£15</td></tr>
+            <tr><th scope="row">Gears, front and rear</th><td>£24</td></tr>
+            <tr><th scope="row">New chain fitted</th><td>£12</td></tr>
+            <tr><th scope="row">Wheel true</th><td>£25</td></tr>
+        </tbody>
+      </table>
+      <table class="hours">
+        <caption>Full services</caption>
+        <tbody>
+            <tr><th scope="row">Bronze service</th><td>£40</td></tr>
+            <tr><th scope="row">Silver service</th><td>£65</td></tr>
+            <tr><th scope="row">Gold full service</th><td>£95</td></tr>
+            <tr><th scope="row">Platinum strip down</th><td>£140</td></tr>
+        </tbody>
+      </table>
+      <table class="hours">
+        <caption>Vintage bikes, service</caption>
+        <tbody>
+            <tr><th scope="row">General service</th><td>£25</td></tr>
+            <tr><th scope="row">Advanced service and drivetrain clean</th><td>£45</td></tr>
+            <tr><th scope="row">Complete strip down and rebuild</th><td>£100</td></tr>
+        </tbody>
+      </table>
+      <h2>Hire a bike</h2>
+      <table class="hours hire">
+        <thead><tr><th></th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">1 week</th><th scope="col">1 month</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Vintage classic bike</th><td>£22</td><td>£32</td><td>£67</td><td>£157</td></tr>
+            <tr><th scope="row">Hybrid bike</th><td>£35</td><td>£45</td><td>£75</td><td>£220</td></tr>
+            <tr><th scope="row">Electric bike</th><td>£50</td><td>£65</td><td>£200</td><td>£500</td></tr>
+        </tbody>
+      </table>
+      <p class="source">Published UK prices, December 2026: repairs, The London Bicycle Repair Shop; services, Halfords; vintage service, Southwest Bicycle Works; hire, Unlimited Biking (London) and Bainton Bikes (vintage).</p>
+    </section>
+
+    <div class="slogan"><p class="slogan-big">You enjoy December. We worry about your wheels.</p><p>Clear prices before we start, and no surprises under the tree.</p></div>
+
+    <section class="section price-block" id="about">
+      <h2>Why Spoke &amp; Chain</h2>
+      <p>We repair and hire every kind of bike, from vintage classics to today's electric ones, and we buy rare bikes.</p>
+      <ul>
+        <li>The price is agreed before any work starts.</li>
+        <li>Punctures fixed while you wait.</li>
+        <li>A text as soon as your bike is ready.</li>
+        <li>90-day workmanship guarantee.</li>
+        <li>Vintage, hybrid and electric bikes to hire, by the day or by the month.</li>
+      </ul>
+    </section>
+
+    <div class="slogan"><p class="slogan-big">Come in from the cold, ride out with a smile.</p><p>London is lit up for Christmas. See it from the saddle.</p></div>
+
+    <section class="section section-dark has-video" id="steps" data-track="3">
+      <div class="bg-video" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="media/real-1.jpg" data-src="media/real-1.mp4"></video>
+      </div>
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Three steps, in this order.</p>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="step-no">1</span><h3>Book a slot</h3><p>Pick a day online. You get a confirmation with your drop-off time.</p></li>
+        <li class="reveal"><span class="step-no">2</span><h3>Drop it off</h3><p>We check the bike with you and confirm the price before any work starts.</p></li>
+        <li class="reveal"><span class="step-no">3</span><h3>Collect and ride</h3><p>We text you when it is ready. Pay on collection, card or cash.</p></li>
+      </ol>
+    </section>
+      </div>
+      <div class="side">
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-3.jpg" data-src="media/loop-3.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-4.jpg" data-src="media/loop-4.mp4"></video>
+        <a class="side-ad" href="#book"><span>Vintage service</span><strong>from £25</strong><span>Old bikes, young at heart.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-5.jpg" data-src="media/loop-5.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-6.jpg" data-src="media/loop-6.mp4"></video>
+        <a class="side-ad" href="#book"><span>Hybrid hire</span><strong>£35 a day</strong><span>See the London lights.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-7.jpg" data-src="media/loop-7.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-8.jpg" data-src="media/loop-8.mp4"></video>
+        <a class="side-ad" href="#book"><span>Electric hire</span><strong>£50 a day</strong><span>Hills? What hills?</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-9.jpg" data-src="media/loop-9.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-10.jpg" data-src="media/loop-10.mp4"></video>
+        <a class="side-ad" href="#book"><span>Vintage hire</span><strong>£22 a day</strong><span>Ride a classic this December.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-11.jpg" data-src="media/loop-11.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-12.jpg" data-src="media/loop-12.mp4"></video>
+        <a class="side-ad" href="#book"><span>Puncture repair</span><strong>£12</strong><span>Fixed while the kettle boils.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-13.jpg" data-src="media/loop-13.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-14.jpg" data-src="media/loop-14.mp4"></video>
+        <a class="side-ad" href="#book"><span>Gear tune</span><strong>£24</strong><span>Silent gears for Christmas.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-15.jpg" data-src="media/loop-15.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-16.jpg" data-src="media/loop-16.mp4"></video>
+        <a class="side-ad" href="#book"><span>Full service</span><strong>£95</strong><span>A present your bike will love.</span></a>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-17.jpg" data-src="media/loop-17.mp4"></video>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-18.jpg" data-src="media/loop-18.mp4"></video>
+        <a class="side-ad" href="#book"><span>Brake adjustment</span><strong>£20</strong><span>Stop safely on winter roads.</span></a>
+      </div>
+    </div>
+
+    <div class="with-info">
+      <aside class="info">
+        <div class="info-card"><h3>Our London places</h3><p>Sample addresses</p></div>
+        <div class="info-card"><strong>Christmas rides</strong><span class="info-price">£35 a day</span><p>Hire a bike and see the London lights.</p></div>
+        <div class="info-card"><strong>Camden</strong><p>12 Example Street<br>London</p><p>Repair and hire</p></div>
+        <div class="info-card"><strong>Flat tyre?</strong><span class="info-price">£12</span><p>Do not walk home. We fix punctures while you wait.</p></div>
+        <div class="info-card"><strong>Greenwich</strong><p>5 Sample Road<br>London</p><p>Hire and vintage bikes</p></div>
+        <div class="info-card"><strong>Grandad's old bike</strong><span class="info-price">from £25</span><p>We bring vintage frames back to life.</p></div>
+        <div class="info-card"><strong>Hackney</strong><p>27 Model Lane<br>London</p><p>Repair and e-bikes</p></div>
+        <div class="info-card"><strong>Electric made easy</strong><span class="info-price">£50 a day</span><p>Hire an e-bike and forget the hills.</p></div>
+        <div class="info-card"><strong>Stay the week</strong><span class="info-price">£75 a week</span><p>The longer you ride, the less each day costs.</p></div>
+        <div class="info-card"><strong>Winter brakes</strong><span class="info-price">£20</span><p>Wet roads ask for good brakes.</p></div>
+        <div class="info-card"><strong>A gift that moves</strong><p>Book a service for someone you love.</p></div>
+      </aside>
+      <div class="info-mid">
+    <section class="section" id="clips">
+      <div class="section-head">
+        <h2>Watch and listen</h2>
+        <p>Nine short scenes. Tap a picture, turn it up, and ask yourself: which one would you ride?</p>
+      </div>
+      <div class="clip-row">
+        <button class="clip" type="button" data-clip="1"><img src="media/poster-1.jpg" alt="" width="1280" height="720" loading="lazy"><span>The wheel</span></button>
+        <button class="clip" type="button" data-clip="2"><img src="media/poster-2.jpg" alt="" width="1280" height="720" loading="lazy"><span>The gears</span></button>
+        <button class="clip" type="button" data-clip="3"><img src="media/poster-3.jpg" alt="" width="1280" height="720" loading="lazy"><span>The ride home</span></button>
+        <button class="clip clip-tall" type="button" data-clip="4" data-music="3"><img src="media/poster-4.jpg" alt="" width="720" height="1280" loading="lazy"><span>Big Ben</span></button>
+        <button class="clip" type="button" data-clip="5" data-music="1"><img src="media/poster-5.jpg" alt="" width="1280" height="720" loading="lazy"><span>City riders</span></button>
+        <button class="clip" type="button" data-clip="6" data-music="2"><img src="media/poster-6.jpg" alt="" width="1280" height="720" loading="lazy"><span>Red bus</span></button>
+        <button class="clip" type="button" data-clip="7" data-music="3"><img src="media/poster-7.jpg" alt="" width="1280" height="720" loading="lazy"><span>Rush hour</span></button>
+        <button class="clip" type="button" data-clip="8" data-music="1"><img src="media/poster-8.jpg" alt="" width="1280" height="720" loading="lazy"><span>Busy street</span></button>
+        <button class="clip" type="button" data-clip="9" data-music="2"><img src="media/poster-9.jpg" alt="" width="1280" height="720" loading="lazy"><span>Underground</span></button>
+        <aside class="promo" aria-label="Workshop offers">
+          <article class="offer offer-quick">
+            <p class="offer-tag">Quick repair</p>
+            <h3>Back on the road today</h3>
+            <p>Puncture £12, gear tune £24, brake adjustment £20. Punctures while you wait.</p>
+            <a class="btn" href="#estimate">Get a price</a>
+          </article>
+          <article class="offer offer-full">
+            <p class="offer-tag">Full service</p>
+            <h3>Stripped, cleaned, rebuilt</h3>
+            <p>Every bearing, bolt and cable checked. £95, 2 working days, 90-day guarantee.</p>
+            <a class="btn" href="#book">Book it</a>
+          </article>
+          <article class="offer offer-buy">
+            <p class="offer-tag">We buy bikes</p>
+            <h3>Rare and vintage wanted</h3>
+            <p>Old racers, classic town bikes, unusual frames. Bring it in and we will make you an offer.</p>
+            <a class="btn" href="#sell">See what we pay</a>
+          </article>
+        </aside>
+        <div class="row-head" id="sell">
+          <h3>What is hiding in your shed?</h3>
+          <p>That dusty frame may be worth real money. We pay up to about half of what a good one sells for, then we restore it and sell it on.</p>
+          <div class="bikes">
+            <article class="bike">
+              <h4>Raleigh Chopper Mk2</h4>
+              <p>One sold at auction for <strong>£1,250</strong>.</p>
+              <p class="pay"><span>We pay up to</span> £600</p>
+              <a class="btn btn-primary" href="#book" data-sell="Raleigh Chopper">I have one</a>
+            </article>
+            <article class="bike">
+              <h4>Hetchins curly stay</h4>
+              <p>A dealer asks <strong>£1,895</strong>.</p>
+              <p class="pay"><span>We pay up to</span> £900</p>
+              <a class="btn btn-primary" href="#book" data-sell="Hetchins">I have one</a>
+            </article>
+            <article class="bike">
+              <h4>Penny-farthing</h4>
+              <p>Even a replica sold for <strong>£1,792</strong>.</p>
+              <p class="pay"><span>We pay up to</span> £850</p>
+              <a class="btn btn-primary" href="#book" data-sell="penny-farthing">I have one</a>
+            </article>
+            <article class="bike">
+              <h4>Claud Butler tourer</h4>
+              <p>A dealer asks <strong>£650</strong>.</p>
+              <p class="pay"><span>We pay up to</span> £300</p>
+              <a class="btn btn-primary" href="#book" data-sell="Claud Butler">I have one</a>
+            </article>
+          </div>
+          <p class="source">Market prices: Hansons Auctioneers (2020), The Hairpin Company, Historics Auctioneers (2016), Underground Bicycles. Sample offers: the final figure depends on condition.</p>
+        </div>
+        <div class="row-head">
+          <h3>After dark or by the river: which ride is yours?</h3>
+          <p>Nine more London scenes. Open one and see if you can name the place before it starts again.</p>
+        </div>
+        <button class="clip" type="button" data-clip="10" data-music="1"><img src="media/poster-10.jpg" alt="" width="1280" height="720" loading="lazy"><span>Shoreditch</span></button>
+        <button class="clip" type="button" data-clip="11" data-music="2"><img src="media/poster-11.jpg" alt="" width="1280" height="720" loading="lazy"><span>City lights</span></button>
+        <button class="clip" type="button" data-clip="12" data-music="3"><img src="media/poster-12.jpg" alt="" width="1280" height="720" loading="lazy"><span>Winter lights</span></button>
+        <button class="clip" type="button" data-clip="13" data-music="1"><img src="media/poster-13.jpg" alt="" width="1280" height="720" loading="lazy"><span>Night square</span></button>
+        <button class="clip" type="button" data-clip="14" data-music="2"><img src="media/poster-14.jpg" alt="" width="1280" height="720" loading="lazy"><span>Cycle lane</span></button>
+        <button class="clip" type="button" data-clip="15" data-music="3"><img src="media/poster-15.jpg" alt="" width="1280" height="720" loading="lazy"><span>Tower Bridge</span></button>
+        <button class="clip" type="button" data-clip="16" data-music="1"><img src="media/poster-16.jpg" alt="" width="1280" height="720" loading="lazy"><span>Black and white</span></button>
+        <button class="clip" type="button" data-clip="17" data-music="2"><img src="media/poster-17.jpg" alt="" width="1280" height="720" loading="lazy"><span>Night bus</span></button>
+        <button class="clip" type="button" data-clip="18" data-music="3"><img src="media/poster-18.jpg" alt="" width="1280" height="720" loading="lazy"><span>River Thames</span></button>
+      </div>
+      <dialog class="viewer" id="viewer" aria-label="Video">
+        <video id="viewer-video" loop playsinline></video>
+        <button class="control viewer-close" id="viewer-close" type="button">Close</button>
+      </dialog>
+    </section>
+
+    <section class="section two-col" id="estimate">
+      <div>
+        <h2>Price estimate</h2>
+        <p>Choose a job and any extras. The total updates as you choose.</p>
+        <form class="estimator" id="estimator">
+          <label for="job">Job</label>
+          <select id="job" name="job">
+            <option value="12">Puncture repair, £12</option>
+            <option value="20">Brake adjustment, £20</option>
+            <option value="24">Gear tune, £24</option>
+            <option value="95" selected>Full service, £95</option>
+          </select>
+          <fieldset>
+            <legend>Extras</legend>
+            <label class="check"><input type="checkbox" value="12"> New chain fitted (labour), £12</label>
+            <label class="check"><input type="checkbox" value="30"> Brake pads fitted, both wheels (labour), £30</label>
+            <label class="check"><input type="checkbox" value="10"> Collection from your door, £10</label>
+          </fieldset>
+        </form>
+      </div>
+      <aside class="total tilt" aria-live="polite">
+        <div class="card-inner">
+          <p class="eyebrow">Your estimate</p>
+          <p class="total-amount">£<span id="total">95</span></p>
+          <p class="small" id="total-note">Full service, no extras</p>
+          <a class="btn btn-primary" href="#book">Book this job</a>
+          <div class="estimate-ad">
+            <p class="slogan-big">Give your bike a Christmas present.</p>
+            <p>A fresh tune, quiet gears and brakes you can trust. Book in December and ride into the New Year smiling.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+      </div>
+      <aside class="info">
+        <div class="info-card"><h3>Call us</h3><p><a href="tel:+442079460123">020 7946 0123</a></p></div>
+        <div class="info-card"><strong>We are all for you</strong><p>Want a star from the sky? We will bring it by bicycle.</p></div>
+        <div class="info-card"><h3>Write to us</h3><p><a href="mailto:hello@spokeandchain.example">hello@<wbr>spokeandchain.example</a></p></div>
+        <div class="info-card"><strong>Silent gears</strong><span class="info-price">£24</span><p>No clicking, no jumping, just riding.</p></div>
+        <div class="info-card"><h3>Online</h3><p>www.<wbr>spokeandchain.example</p></div>
+        <div class="info-card"><strong>Vintage hire</strong><span class="info-price">£22 a day</span><p>Ride a classic this December.</p></div>
+        <div class="info-card"><strong>Hire from £22 a day</strong><p>Repairs from £12</p><a class="btn btn-primary" href="#book">Book now</a></div>
+        <div class="info-card"><strong>Full service</strong><span class="info-price">£95</span><p>Every bearing, bolt and cable checked.</p></div>
+        <div class="info-card"><strong>Sell us your bike</strong><p>Old racers and rare frames wanted.</p></div>
+        <div class="info-card"><strong>Happy New Year</strong><p>Start January on two wheels.</p></div>
+        <div class="info-card"><strong>New chain</strong><span class="info-price">£12</span><p>Smooth pedalling again.</p></div>
+      </aside>
+    </div>
+
+    <section class="section" id="book">
+      <div class="side">
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-3.jpg" data-src="media/loop-3.mp4"></video>
+        <div class="info-card"><strong>Book tonight</strong><span class="info-price">from £12</span><p>Ride by the weekend.</p></div>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-4.jpg" data-src="media/loop-4.mp4"></video>
+        <div class="info-card"><strong>Friendly hands</strong><p>Tell us the noise, we will find it.</p></div>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-5.jpg" data-src="media/loop-5.mp4"></video>
+        <div class="info-card"><strong>Hire or repair</strong><p>One workshop, every kind of bike.</p></div>
+      </div>
+      <div class="book-mid">
+      <div>
+        <h2>Book a repair</h2>
+        <p>Tell us what is wrong and when you can drop the bike off.</p>
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Monday to Friday</th><td>08:00 to 18:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>09:00 to 16:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <form class="booking" id="booking" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="date">Drop-off day</label>
+          <input id="date" name="date" type="date" required>
+          <p class="error" id="date-error"></p>
+        </div>
+        <div class="field">
+          <label for="notes">What needs fixing?</label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Request booking</button>
+        <p class="form-result" id="form-result" role="status"></p>
+      </form>
+      </div>
+      <div class="side">
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-6.jpg" data-src="media/loop-6.mp4"></video>
+        <div class="info-card"><strong>Merry Christmas</strong><p>Warm welcome, straight wheels.</p></div>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-7.jpg" data-src="media/loop-7.mp4"></video>
+        <div class="info-card"><strong>Book tonight</strong><span class="info-price">from £12</span><p>Ride by the weekend.</p></div>
+        <video class="side-clip" muted loop playsinline preload="none" aria-hidden="true" poster="media/poster-8.jpg" data-src="media/loop-8.mp4"></video>
+        <div class="info-card"><strong>Friendly hands</strong><p>Tell us the noise, we will find it.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Sample project.</strong> Spoke &amp; Chain is a fictional business made to show a hand-coded landing page. The booking form sends nothing.</p>
+    <p>Built with HTML, CSS and JavaScript by Devbyvito.</p>
+    <p class="foot-contact">12 Example Street, London (sample address) &middot; 020 7946 0123 &middot; hello@spokeandchain.example</p>
+  </footer>
+
+  <div class="page-controls">
+    <button class="control" id="video-toggle" type="button" aria-pressed="true" hidden>
+      <span id="video-label">Pause motion</span>
+    </button>
+    <button class="control control-sound" id="sound-toggle" type="button" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="sound-label">Turn sound on</span>
+    </button>
+  </div>
+
+  <script src="script.js?v=32" defer></script>
+</body>
+</html>
