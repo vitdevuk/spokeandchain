@@ -5,7 +5,7 @@ bikes, from vintage classics to electric ones. It is a portfolio sample.
 
 - Plain **HTML + CSS + JavaScript**. No framework, no build step, no libraries.
 - Open `index.html` in a browser and it works.
-- Live site: https://vitdevuk.github.io/spoke/
+- Live site: https://vitdevuk.github.io/spokeandchain/
 
 Addresses, phone and e-mail on the page are **samples** (`020 7946 0123` is a number
 reserved for drama and examples; `.example` domains do not exist).
