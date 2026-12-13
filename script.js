@@ -279,6 +279,15 @@ if (soundToggle && Object.keys(loops).length > 0) {
   });
   document.addEventListener("visibilitychange", startMusicTimer);
 
+  // Sound starts by itself at the visitor's first click, tap or key press anywhere on the page.
+  // Browsers allow no earlier start: scrolling alone does not unlock sound.
+  const firstTouch = ["pointerdown", "touchend", "keydown"];
+  const autoStart = (event) => {
+    firstTouch.forEach((name) => document.removeEventListener(name, autoStart, true));
+    if (!musicOn && !event.target.closest("#sound-toggle")) soundToggle.click();
+  };
+  firstTouch.forEach((name) => document.addEventListener(name, autoStart, true));
+
   // The track follows the section that covers the middle of the screen.
   if ("IntersectionObserver" in window) {
     const trackObserver = new IntersectionObserver((entries) => {
