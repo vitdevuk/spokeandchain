@@ -197,7 +197,7 @@ if (videos.length > 0 && "IntersectionObserver" in window) {
 // 9. Sound: each video carries its own sounds (the wheel, the chain, the street),
 // and one quiet looping music track plays behind each video section.
 // Sound is off until the visitor turns it on, because browsers do not let a page start sound by itself.
-const MUSIC_VOLUME = 0.14; // background level: the video sounds stay on top
+const MUSIC_VOLUME = 0.4; // soft but clearly audible; the video sounds stay on top
 const SFX_VOLUME = 1;
 const LOOP_BLEND = 2; // seconds in which the end of a track blends into its start
 const soundToggle = document.getElementById("sound-toggle");
@@ -216,7 +216,7 @@ document.querySelectorAll("[data-track]").forEach((section) => {
   const pair = [new Audio(), new Audio()];
   pair.forEach((audio) => {
     audio.preload = "none";
-    audio.src = "media/music-" + section.dataset.track + ".mp3";
+    audio.src = "media/music-" + section.dataset.track + ".mp3?v=2";
     audio.volume = canFade ? 0 : 1;
     audio.loop = !canFade;
   });
@@ -334,7 +334,7 @@ document.querySelectorAll("[data-clip]").forEach((button) => {
     const number = button.dataset.clip;
     viewerVideo.poster = "media/poster-" + number + ".jpg";
     viewerVideo.src = "media/loop-" + number + ".mp4";
-    viewerMusic.src = "media/music-" + (button.dataset.music || number) + ".mp3";
+    viewerMusic.src = "media/music-" + (button.dataset.music || number) + ".mp3?v=2";
     viewerMusic.volume = MUSIC_VOLUME;
     viewer.showModal();
     startMusicTimer(); // fades out the sound of the page behind
