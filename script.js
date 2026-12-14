@@ -156,7 +156,7 @@ booking.addEventListener("submit", (event) => {
 // 8. Motion: the background videos, the floating cards and the hover movement.
 // Each video loads when its section comes near and plays only while visible.
 // The "Pause motion" button stops all of it and the choice is remembered.
-const videos = [...document.querySelectorAll(".bg-video video, .side-clip")];
+const videos = [...document.querySelectorAll(".bg-video video")];
 const videoToggle = document.getElementById("video-toggle");
 const nearScreen = new Set();
 let motionOn = true;
@@ -220,7 +220,7 @@ document.querySelectorAll("[data-track]").forEach((section) => {
     audio.volume = canFade ? 0 : 1;
     audio.loop = !canFade;
   });
-  loops[section.dataset.track] = { pair, gains: [1, 0], active: 0, level: 0, video: section.querySelector("video") };
+  loops[section.dataset.track] = { pair, gains: [1, 0], active: 0, level: 0, video: section.querySelector("video") || new Audio() }; // a section may have music only
 });
 
 function approach(value, target, step) {
@@ -333,7 +333,10 @@ document.querySelectorAll("[data-clip]").forEach((button) => {
   button.addEventListener("click", () => {
     const number = button.dataset.clip;
     viewerVideo.poster = "media/poster-" + number + ".jpg";
-    viewerVideo.src = "media/loop-" + number + ".mp4" + (number === "3" ? "?v=10" : "");
+    viewerVideo.src = number === "3" ? "media/xmas-6187339.mp4" : "media/loop-" + number + ".mp4";
+    viewerVideo.muted = false;
+    const xmas = { 11: "5932790", 12: "5914839", 13: "5943990", 17: "6059583", 10: "5750727", 14: "5944039", 16: "6188646", 18: "6188647", 4: "5914894", 5: "5914895", 6: "5943990", 7: "6059583", 8: "10448525", 9: "3275323", 15: "5914892" };
+      if (Number(number) >= 4) viewerVideo.src = xmas[number] ? "media/xmas-" + xmas[number] + ".mp4" : "media/clip-" + number + ".mp4";
     viewerMusic.src = "media/music-" + (button.dataset.music || number) + ".mp3?v=3";
     viewerMusic.volume = MUSIC_VOLUME;
     viewer.showModal();
@@ -372,3 +375,180 @@ window.addEventListener("blur", () => {
   const button = document.getElementById("sound-toggle");
   if (document.activeElement?.closest(".yt-short") && button?.getAttribute("aria-pressed") === "true") button.click();
 });
+
+// Postcards: click one to see it large in the middle; click another to swap, click it again or press Esc to put it back.
+(() => {
+  const cards = document.querySelectorAll('.old-card, .cards figure, video.side-clip');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = null, zoom = null;
+  let pageSoundWasOn = false; // the page's sound pauses while a clip is open
+  const pageSound = (on) => {
+    const site = document.getElementById('sound-toggle');
+    if (site && (site.getAttribute('aria-pressed') === 'true') !== on) site.click();
+  };
+  const close = () => {
+    if (pageSoundWasOn) { pageSoundWasOn = false; setTimeout(() => pageSound(true), 0); }
+    if (!open) return;
+    zoom.remove();
+    open.classList.remove('out');
+    open = null;
+  };
+  const show = (card) => {
+    const same = card === open;
+    close();
+    if (same) return;
+    const film = card.tagName === 'VIDEO';
+    const img = film ? card : card.querySelector('img');
+    const from = img.getBoundingClientRect();
+    zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'zoom';
+    zoom.setAttribute('aria-label', 'Close the large picture');
+    const print = document.createElement('span');
+    print.className = 'print';
+    const big = film ? document.createElement('video') : new Image();
+    if (film) Object.assign(big, { muted: false, loop: true, autoplay: true, playsInline: true, poster: card.poster });
+    else big.alt = card.textContent.trim();
+    big.src = img.currentSrc || img.src || card.dataset.src;
+    const ratio = (film ? img.videoWidth / img.videoHeight : img.naturalWidth / img.naturalHeight) || 16 / 9;
+    big.style.width = `min(78vw, ${(72 * ratio).toFixed(1)}vh, 900px)`;
+    big.style.aspectRatio = ratio;
+    print.append(big);
+    zoom.append(print);
+    zoom.addEventListener('click', () => { close(); card.focus({ preventScroll: true }); });
+    document.body.append(zoom);
+    if (film) {
+      big.muted = false;
+      if (document.getElementById('sound-toggle')?.getAttribute('aria-pressed') === 'true') { pageSoundWasOn = true; pageSound(false); }
+      big.play().catch(() => { big.muted = true; big.play(); });
+    }
+    card.classList.add('out');
+    open = card;
+    if (calm.matches) return;
+    const to = zoom.getBoundingClientRect();
+    zoom.animate([{ transform: `translate(${from.x + from.width / 2 - to.x - to.width / 2}px, ${from.y + from.height / 2 - to.y - to.height / 2}px) scale(${from.width / to.width})` }, { transform: 'none' }], { duration: 350, easing: 'ease-out' });
+  };
+  cards.forEach((card) => {
+    card.removeAttribute('aria-hidden');
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', card.textContent.trim() || 'Show this picture larger');
+    card.addEventListener('click', () => show(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(card); }
+    });
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();
+
+/* Headline letters: the cursor shoves them, a soft spring brings them back into the word. */
+(() => {
+  const h1 = document.querySelector(".hero h1");
+  if (!h1) return;
+  const text = h1.textContent.trim();
+  h1.setAttribute("aria-label", text);
+  h1.textContent = "";
+  const letters = [];
+  text.split(" ").forEach((word, i) => {
+    const w = document.createElement("span");
+    w.className = "word";
+    w.setAttribute("aria-hidden", "true");
+    for (const char of word) {
+      const el = document.createElement("span");
+      el.className = "ch";
+      el.textContent = char;
+      w.append(el);
+      letters.push({ el, x: 0, y: 0, vx: 0, vy: 0 });
+    }
+    h1.append(i ? " " : "", w);
+  });
+  let frame = 0;
+  const still = () => document.documentElement.classList.contains("motion-off");
+  const tick = () => {
+    let moving = false;
+    for (const l of letters) {
+      l.vx = (l.vx - l.x * 0.035) * 0.9;
+      l.vy = (l.vy - l.y * 0.035) * 0.9;
+      l.x += l.vx;
+      l.y += l.vy;
+      const far = Math.hypot(l.x, l.y);
+      if (far > 0.3 || Math.hypot(l.vx, l.vy) > 0.3) moving = true;
+      else l.x = l.y = l.vx = l.vy = 0;
+      l.el.style.transform = far ? `translate(${l.x}px, ${l.y}px) rotate(${l.x * 0.5}deg)` : "";
+      l.el.style.textShadow = far > 2 ? `0 0 ${Math.min(far, 28)}px #ffd76a, 0 0 6px #fff3c4` : "";
+    }
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  };
+  h1.addEventListener("pointermove", (event) => {
+    if (still()) return;
+    for (const l of letters) {
+      const r = l.el.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - event.clientX;
+      const dy = r.top + r.height / 2 - event.clientY;
+      const d = Math.hypot(dx, dy) || 1;
+      if (d > 90) continue;
+      const push = (1 - d / 90) * 7;
+      l.vx += (dx / d) * push;
+      l.vy += (dy / d) * push;
+    }
+    if (!frame) frame = requestAnimationFrame(tick);
+  });
+})();
+
+/* Looping videos: one tap turns that video's sound on (and the others off), the next tap turns it off. */
+(() => {
+  const figures = [...document.querySelectorAll(".yt-short")];
+  const send = (figure, func) => figure.querySelector("iframe").contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+  let loud = null;
+  let siteWasOn = false; // the page's sound comes back when the video is put down
+  // Twice the size (or as big as the screen allows), moved to the middle; the iframe itself stays put so it keeps playing.
+  const enlarge = (figure, on) => {
+    const box = figure.querySelector(".yt-box");
+    figure.classList.toggle("yt-big", on);
+    if (!on) { box.style.transform = ""; return; }
+    const r = box.getBoundingClientRect();
+    const scale = Math.max(1, Math.min(2, (innerHeight - 90) / r.height, (innerWidth - 24) / r.width));
+    const dx = innerWidth / 2 - (r.left + r.width / 2);
+    const dy = (innerHeight + 70) / 2 - (r.top + r.height / 2);
+    box.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+  };
+  addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && loud) loud.querySelector(".yt-tap").click();
+  });
+  const mark = (figure, on) => {
+    const button = figure.querySelector(".yt-tap");
+    button.setAttribute("aria-pressed", String(on));
+    button.firstElementChild.textContent = on ? "Sound on" : "Tap for sound";
+    enlarge(figure, on);
+  };
+  figures.forEach((figure) => {
+    const iframe = figure.querySelector("iframe");
+    const box = document.createElement("div");
+    box.className = "yt-box";
+    iframe.replaceWith(box);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "yt-tap";
+    button.append(document.createElement("span"));
+    box.append(iframe, button);
+    mark(figure, false);
+    button.addEventListener("click", () => {
+      const previous = loud;
+      if (previous) { send(previous, "mute"); mark(previous, false); loud = null; }
+      const site = document.getElementById("sound-toggle");
+      if (previous === figure) {
+        if (siteWasOn && site?.getAttribute("aria-pressed") === "false") site.click();
+        siteWasOn = false;
+        return;
+      }
+      if (site?.getAttribute("aria-pressed") === "true") { siteWasOn = true; site.click(); }
+      send(figure, "unMute");
+      send(figure, "playVideo");
+      mark(figure, true);
+      loud = figure;
+    });
+  });
+  document.getElementById("sound-toggle")?.addEventListener("click", (event) => {
+    if (loud && event.currentTarget.getAttribute("aria-pressed") === "true") { send(loud, "mute"); mark(loud, false); loud = null; }
+  });
+})();

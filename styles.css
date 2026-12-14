@@ -552,7 +552,7 @@ html:root:not([data-theme="dark"]) body main .float-card { background: rgba(169,
 .yt-row .yt-short { margin: 0; width: min(240px, 30%); }
 
 /* Old London: postcards dropped at angles, with the scalloped edge of old prints. */
-.cards { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; padding: 16px 0; }
+#old-london .cards { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; padding: 16px 0; }
 .cards figure { margin: -8px -10px; width: min(330px, 92%); rotate: -5deg; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45)); transition: rotate 0.3s, scale 0.3s; }
 .cards figure:nth-child(3n+2) { rotate: 4deg; margin-top: 22px; }
 .cards figure:nth-child(3n) { rotate: -2deg; margin-top: 4px; }
@@ -595,3 +595,69 @@ html:root:not([data-theme="dark"]) body main .float-card { background: rgba(169,
 @media (max-width: 700px) { .frame.paintings .old-card { flex-basis: 46%; } }
 .ad-note { grid-column: 1 / -1; width: 100%; max-width: none; box-sizing: border-box; position: relative; z-index: 2; margin: 0; padding: 12px clamp(16px, 5vw, 56px); background: #ffc42e; color: #10231f; text-align: center; }
 .ad-note a { color: inherit; font-weight: 700; white-space: nowrap; }
+.old-card, .cards figure { cursor: zoom-in; }
+.old-card.out, .cards figure.out { visibility: hidden; }
+.zoom { position: fixed; left: 50%; top: 50%; translate: -50% -50%; z-index: 70; padding: 0; border: 0; background: none; cursor: zoom-out; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6)); }
+.zoom .print { display: block; padding: 18px; background: #fbf6ea; --scallop: radial-gradient(circle, #000 68%, transparent 72%) 0 0 / 14px 14px round; -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat, var(--scallop); mask: linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat, var(--scallop); }
+.zoom img { display: block; height: auto; }
+.yt-main { width: min(340px, 100%); margin: 0 auto 36px; }
+.yt-main figcaption { text-align: center; }
+html:root body main #services .cards { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); max-width: 680px; margin-inline: auto; }
+html:root body main #services .cards > .card { background: #fbf6ea; border: 0; border-top: 8px solid var(--accent); border-radius: 18px; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.65); --accent: #2f9e89; }
+html:root body main #services .cards > .card:nth-child(2) { --accent: #e0a21b; }
+html:root body main #services .cards > .card:nth-child(3) { --accent: #c4553d; }
+html:root body main #services .cards > .card:nth-child(4) { --accent: #0b4a44; }
+html:root body main #services .cards > .card :is(h3, p, span, strong, div) { color: #10231f; text-shadow: none; }
+html:root body main #services .cards .card-inner { align-items: center; text-align: center; }
+html:root body main #services .cards svg.icon { color: #fff; background: var(--accent); border-radius: 50%; padding: 12px; width: 68px; height: 68px; box-sizing: border-box; }
+html:root body main #services .cards .card-meta { flex-direction: column; align-items: center; gap: 2px; border-color: rgba(16, 35, 31, 0.15); }
+html:root body main #services .cards .card-meta strong { color: #0b4a44; font-size: 2.1rem; }
+/* Hover: every card, picture and side clip jumps forward with a bounce and a short flash, then floats. */
+@keyframes hop { 35% { translate: 0 -24px; filter: brightness(1.7); } 60% { translate: 0 -6px; filter: none; } 80% { translate: 0 -18px; } 100% { translate: 0 -12px; } }
+@keyframes bob { from { translate: 0 -12px; } to { translate: 0 -22px; } }
+html:not(.motion-off) :is(.side, .info, .frame, .cards, .steps, .stage) > :is(.side-clip, .side-ad, .info-card, .old-card, .card, figure, li, .float-card):is(:hover, :focus-visible) { animation: hop 0.6s ease-out forwards, bob 1.4s 0.6s ease-in-out infinite alternate; scale: 1.08; z-index: 6; }
+.side > *, .frame > *, .info > * { position: relative; }
+/* Six videos, three to a row with room around them; no black panel behind the price cards. */
+.yt-row { gap: 40px 36px; margin-top: 44px; }
+.yt-row .yt-short { width: min(240px, calc((100% - 72px) / 3)); }
+@media (max-width: 700px) { .yt-row .yt-short { width: min(240px, 100%); } }
+html:root body main #services { background: transparent; }
+#services .section-head, #services .yt-main figcaption { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); }
+/* Dark theme: dark price cards with light text. */
+html:root[data-theme="dark"] body main #services .cards > .card { background: rgba(9, 28, 25, 0.9); }
+html:root[data-theme="dark"] body main #services .cards > .card :is(h3, p, span, div) { color: #eef7f4; }
+html:root[data-theme="dark"] body main #services .cards > .card .card-meta strong { color: #ffc531; }
+html:root[data-theme="dark"] body main #services .cards .card-meta { border-color: rgba(255, 255, 255, 0.18); }
+
+.hero h1 .word { display: inline-block; white-space: nowrap; }
+.hero h1 .ch { display: inline-block; }
+
+/* Hero cards: see the street through them. */
+html:root body .hero .float-card { background: rgba(10, 28, 32, 0.45); color: #fff; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+.yt-box { position: relative; }
+.yt-box iframe { display: block; }
+.yt-tap { position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 14px; border: 0; background: transparent; cursor: pointer; }
+.yt-tap span { padding: 6px 14px; border-radius: 999px; background: rgba(9, 28, 25, 0.75); color: #fff; font: 600 0.85rem/1.2 system-ui, sans-serif; }
+.yt-tap[aria-pressed="true"] span { background: #ffc531; color: #14231f; }
+.yt-box { transition: transform 0.35s ease; }
+.yt-big, .yt-big .yt-box { position: relative; z-index: 60; }
+.section:has(.yt-big), main > :has(.yt-big) { position: relative; z-index: 40; overflow: visible; }
+.yt-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; margin-bottom: 36px; }
+.yt-pair .yt-main { width: min(300px, 100%); margin: 0; }
+.zoom video { display: block; object-fit: cover; height: auto; }
+video.side-clip { cursor: zoom-in; }
+/* Still side videos float gently, to invite a click. */
+@keyframes sway { from { translate: -6px -20px; rotate: -4deg; } to { translate: 6px 20px; rotate: 4deg; } }
+html:not(.motion-off) video.side-clip { animation: sway 2.2s ease-in-out infinite alternate; cursor: pointer; }
+html:not(.motion-off) video.side-clip:nth-of-type(2n) { animation-duration: 2.8s; animation-delay: -1.4s; }
+/* Every picture and plate at the sides floats all the time. */
+@keyframes drift { from { translate: 0 -12px; } to { translate: 0 12px; } }
+html:not(.motion-off) :is(.side-ad, .old-card, .info-card, .cards figure) { animation: drift 2.4s ease-in-out infinite alternate; }
+html:not(.motion-off) :is(.side-ad, .old-card, .info-card, .cards figure):nth-of-type(2n) { animation-duration: 3.1s; animation-delay: -1.7s; }
+/* Fairytale lettering for the name. */
+.brand span { font-family: "Mountains of Christmas", var(--display); font-size: 1.55em; font-weight: 700; color: #ffd76a; text-shadow: 0 0 8px rgba(255, 215, 106, 0.55); white-space: nowrap; }
+/* The whole top bar in the fairytale hand, a little larger. */
+.site-header, .site-header a, .site-header button { font-family: "Mountains of Christmas", var(--display); font-weight: 700; }
+.site-header a, .site-header button { font-size: 1.3rem; letter-spacing: 0.02em; text-shadow: 0 0 6px rgba(255, 215, 106, 0.35); }
+.site-header .brand { font-size: 1.5rem; }
+.site-header .btn, .site-header [aria-pressed="true"] { text-shadow: none; }
