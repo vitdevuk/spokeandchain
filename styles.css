@@ -666,3 +666,31 @@ html:not(.motion-off) :is(.side-ad, .old-card, .info-card, .cards figure):nth-of
 .brand:hover .brand-mark { rotate: none; }
 .uni-wheel { transform-origin: 20px 39px; transition: rotate 0.9s var(--ease); }
 .brand:hover .uni-wheel { rotate: 180deg; }
+/* Phone: a mini copy of the desktop. Narrow columns of pictures and plates down
+   both sides, the main content in the middle, everything a size smaller. */
+@media (max-width: 900px) {
+  .with-sides, #book, .with-info { grid-template-columns: 22% minmax(0, 1fr) 22%; column-gap: 8px; padding: 20px 6px; align-items: stretch; }
+  .with-sides .side, #book .side, .info { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .mid, .book-mid { order: 0; }
+  .mid { gap: 40px; }
+  .mid .section { padding: 18px 10px; }
+  .info .old-card { display: block; }
+  .side-ad, .info-card { padding: 10px 4px; font-size: 0.66rem; line-height: 1.3; overflow-wrap: break-word; }
+  .side-ad strong, .info-price { font-size: 1rem; }
+  .info-card h3, .info-card strong { font-size: 0.78rem; }
+  .info-card a:not(.btn) { font-size: 0.62rem; }
+  .info-card .btn { padding: 6px 8px; font-size: 0.66rem; }
+  html:not(.motion-off) video.side-clip { animation-name: drift; }
+  .ad-note { padding: 7px 12px; font-size: 0.8rem; line-height: 1.35; }
+  .page-controls { right: 8px; bottom: 8px; gap: 6px; }
+  .control { padding: 6px 10px; font-size: 0.72rem; }
+  .control-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .control svg { width: 18px; height: 18px; }
+}
+@media (max-width: 900px) {
+  .with-sides, #book, .with-info { grid-template-columns: 18% minmax(0, 1fr) 18%; column-gap: 6px; padding-inline: 4px; }
+  .mid .section, .price-block { padding: 14px 6px; }
+  .price-block h2 { font-size: 1.4rem; }
+  .hours, .price-block .hours { width: 100%; font-size: 0.66rem; }
+  .price-block .hours :is(th, td), .hours :is(th, td) { padding: 5px 2px; }
+}
