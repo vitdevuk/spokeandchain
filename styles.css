@@ -694,3 +694,5 @@ html:not(.motion-off) :is(.side-ad, .old-card, .info-card, .cards figure):nth-of
   .hours, .price-block .hours { width: 100%; font-size: 0.66rem; }
   .price-block .hours :is(th, td), .hours :is(th, td) { padding: 5px 2px; }
 }
+/* Desktop: the top notice in three parts - left from the wheel, middle, right edge. */
+@media (min-width: 1400px) { .ad-top { display: flex; white-space: nowrap; justify-content: space-between; align-items: baseline; gap: 24px; text-align: left; } }
