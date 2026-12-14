@@ -696,3 +696,13 @@ html:not(.motion-off) :is(.side-ad, .old-card, .info-card, .cards figure):nth-of
 }
 /* Desktop: the top notice in three parts - left from the wheel, middle, right edge. */
 @media (min-width: 1400px) { .ad-top { display: flex; white-space: nowrap; justify-content: space-between; align-items: baseline; gap: 24px; text-align: left; } }
+/* Desktop footer: three columns under the yellow notice, left / centre / right. */
+@media (min-width: 1101px) {
+  .foot-cols { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 32px; }
+  .foot-cols p { margin: 0; }
+  .foot-built { text-align: center; }
+  .foot-right, .foot-right .foot-contact { text-align: right; }
+  .foot-right { display: grid; gap: 6px; }
+}
+/* Room at the very bottom so the corner buttons do not cover the footer text. */
+.site-footer { padding-bottom: 90px; }
