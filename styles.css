@@ -593,3 +593,5 @@ html:root:not([data-theme="dark"]) body main .float-card { background: rgba(169,
 @media (max-width: 700px) { .frame .old-card { flex-basis: 30%; } }
 .frame.paintings .old-card { flex-basis: 250px; margin: -4px -7px; }
 @media (max-width: 700px) { .frame.paintings .old-card { flex-basis: 46%; } }
+.ad-note { grid-column: 1 / -1; width: 100%; max-width: none; box-sizing: border-box; position: relative; z-index: 2; margin: 0; padding: 12px clamp(16px, 5vw, 56px); background: #ffc42e; color: #10231f; text-align: center; }
+.ad-note a { color: inherit; font-weight: 700; white-space: nowrap; }
