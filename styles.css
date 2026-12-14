@@ -356,7 +356,7 @@ fieldset { border: 0; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; }
 
 /* One long London film stands behind the whole site. In front of it lies a fine,
    see-through mesh that carries every picture, text, button and card. */
-:root { --veil: rgba(233, 242, 239, 0.74); --mesh: rgba(7, 54, 51, 0.16); }
+:root { --veil: rgba(233, 242, 239, 0.28); --mesh: rgba(7, 54, 51, 0.12); }
 :root[data-theme="dark"] { --veil: rgba(7, 54, 51, 0.34); --mesh: rgba(7, 54, 51, 0.45); }
 .bg-video.site-bg { position: fixed; }
 main, .site-footer {
@@ -508,4 +508,88 @@ html:root body main :is(.side > a.side-ad:nth-of-type(3n), .info > .info-card:nt
 html:root body main :is(.side > a.side-ad, .info > .info-card, .cards > .card):is(:nth-of-type(3n+1), :nth-of-type(3n+2)) :is(*, svg) { color: inherit; border-color: rgba(0, 0, 0, 0.25); }
 html:root body main :is(.side > a.side-ad, .info > .info-card, .cards > .card):nth-of-type(3n) :is(p, span, h3, small, a:not(.btn), div, svg) { color: #fff; }
 html:root body main :is(.side > a.side-ad, .info > .info-card):nth-of-type(3n) :is(strong, h3) { color: #ffc531; }
+/* Side plates keep their colour but the film shows through them. */
+html:root body main :is(.side > a.side-ad:nth-of-type(3n+1), .info > .info-card:nth-of-type(3n+1)) { background: rgba(111, 207, 189, 0.32); }
+html:root body main :is(.side > a.side-ad:nth-of-type(3n+2), .info > .info-card:nth-of-type(3n+2)) { background: rgba(242, 187, 51, 0.32); }
+html:root body main :is(.side > a.side-ad:nth-of-type(3n), .info > .info-card:nth-of-type(3n)) { background: rgba(6, 49, 46, 0.38); }
+/* Cards over the videos are see-through too, so the work behind them can be watched. */
+html:root body main section .cards > .card:nth-child(3n+1) { background: rgba(111, 207, 189, 0.3); }
+html:root body main section .cards > .card:nth-child(3n+2) { background: rgba(242, 187, 51, 0.3); }
+html:root body main section .cards > .card:nth-child(3n) { background: rgba(6, 49, 46, 0.38); }
+html:root body main section .cards > .card, html:root body main section .cards > .card :is(p, span, h3, small, div, svg) { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+html:root body main .steps li { background: rgba(6, 49, 46, 0.25); }
+html:root body main .steps li, html:root body main .steps li * { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+html:root body main .steps li .step-no { color: #ffc531; }
+html:root body main :is(.side > a.side-ad:nth-of-type(n), .info > .info-card:nth-of-type(n)), html:root body main :is(.side > a.side-ad:nth-of-type(n), .info > .info-card:nth-of-type(n)) * { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+html:root body main .price-block table { background: rgba(6, 49, 46, 0.35); color: #fff; }
 html:root body main .slogan { background-color: rgba(4, 38, 35, 0.86); }
+
+/* Light theme only: every plate lets the film behind it show through. */
+html:root:not([data-theme="dark"]) body main .steps li { background: rgba(6, 49, 46, 0.22) !important; }
+html:root:not([data-theme="dark"]) body main .steps li, html:root:not([data-theme="dark"]) body main .steps li * { color: #fff !important; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+html:root:not([data-theme="dark"]) body main .steps li .step-no { color: #ffc531 !important; }
+html:root:not([data-theme="dark"]) body main :is(.clip, .bike, .offer-buy, select) { background: rgba(169, 230, 218, 0.45) !important; }
+html:root:not([data-theme="dark"]) body main .offer-quick { background: rgba(255, 197, 49, 0.45) !important; }
+html:root:not([data-theme="dark"]) body main .offer-full { background: rgba(11, 79, 74, 0.48) !important; }
+html:root:not([data-theme="dark"]) body main .total { background: rgba(6, 30, 34, 0.45) !important; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+html:root:not([data-theme="dark"]) body main .side > .info-card { background: rgba(127, 222, 205, 0.68) !important; }
+html:root:not([data-theme="dark"]) body main .price-block :is(h2, table, caption) { background: rgba(127, 222, 205, 0.55) !important; }
+html:root:not([data-theme="dark"]) body main .slogan { background: rgba(4, 38, 35, 0.55) !important; }
+html:root:not([data-theme="dark"]) body main .float-card { background: rgba(169, 230, 218, 0.6) !important; }
+
+/* Less shade, so the rider and the mechanic are clearly seen. */
+.hero .bg-video::after { background: linear-gradient(90deg, rgba(7, 54, 51, 0.62) 0%, rgba(7, 54, 51, 0.4) 40%, rgba(7, 54, 51, 0.04) 72%, rgba(7, 54, 51, 0) 100%); }
+#steps .bg-video::after { background: linear-gradient(100deg, rgba(16, 24, 32, 0.5) 0%, rgba(16, 24, 32, 0.2) 55%, rgba(16, 24, 32, 0.08) 100%); }
+.hero h1, .hero p, .hero dl, #steps h2, #steps p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+#services .bg-video::after { background: linear-gradient(180deg, rgba(7, 54, 51, 0.5), rgba(7, 54, 51, 0.18)); }
+
+/* The mechanic's own short, played by YouTube with its real sound. */
+.yt-short { margin: 26px auto 0; width: min(340px, 100%); text-align: center; }
+.yt-short iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius); }
+.yt-short figcaption { margin-top: 8px; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); font-size: 0.9rem; }
+.yt-short a { color: inherit; }
+.yt-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.yt-row .yt-short { margin: 0; width: min(240px, 30%); }
+
+/* Old London: postcards dropped at angles, with the scalloped edge of old prints. */
+.cards { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; padding: 16px 0; }
+.cards figure { margin: -8px -10px; width: min(330px, 92%); rotate: -5deg; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45)); transition: rotate 0.3s, scale 0.3s; }
+.cards figure:nth-child(3n+2) { rotate: 4deg; margin-top: 22px; }
+.cards figure:nth-child(3n) { rotate: -2deg; margin-top: 4px; }
+.cards figure:nth-child(4n) { rotate: 6deg; }
+.cards figure:hover { rotate: 0deg; scale: 1.12; z-index: 2; position: relative; }
+.cards .print {
+  background: #f3ead3; padding: 16px 16px 10px; color: #3d3020; text-align: center;
+  --scallop: radial-gradient(circle, #000 68%, transparent 72%) 0 0 / 12px 12px round;
+  mask: linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat, var(--scallop);
+}
+.cards img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(0.55) contrast(1.05); }
+.cards figcaption { padding-top: 8px; font: italic 0.85rem Georgia, serif; }
+.side .old-card { flex: none; width: 100%; rotate: -7deg; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.side .old-card:nth-of-type(even) { rotate: 6deg; }
+.old-card .print {
+  background: #f3ead3; padding: 9px;
+  --scallop: radial-gradient(circle, #000 68%, transparent 72%) 0 0 / 9px 9px round;
+  mask: linear-gradient(#000 0 0) center / calc(100% - 9px) calc(100% - 9px) no-repeat, var(--scallop);
+}
+.old-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(0.55) contrast(1.05); }
+/* The postcard border above and below the page: old and new in turn. */
+.frame { display: flex; flex-wrap: wrap; justify-content: center; padding: 18px 14px; }
+.frame .old-card { flex: 0 1 162px; margin: 0 -7px; rotate: -6deg; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.frame .old-card:nth-child(even) { rotate: 5deg; translate: 0 10px; }
+.old-card.now img { filter: none; }
+.info .old-card { rotate: -6deg; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.info .old-card:nth-of-type(even) { rotate: 5deg; }
+@media (max-width: 1100px) { .info .old-card { display: none; } }
+@media (max-width: 700px) { .frame .old-card { flex-basis: 30%; } }
+/* The postcard border above and below the page: old and new in turn. */
+.frame { display: flex; flex-wrap: wrap; justify-content: center; padding: 18px 14px; }
+.frame .old-card { flex: 0 1 162px; margin: 0 -7px; rotate: -6deg; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.frame .old-card:nth-child(even) { rotate: 5deg; translate: 0 10px; }
+.old-card.now img { filter: none; }
+.info .old-card { rotate: -6deg; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.info .old-card:nth-of-type(even) { rotate: 5deg; }
+@media (max-width: 1100px) { .info .old-card { display: none; } }
+@media (max-width: 700px) { .frame .old-card { flex-basis: 30%; } }
+.frame.paintings .old-card { flex-basis: 250px; margin: -4px -7px; }
+@media (max-width: 700px) { .frame.paintings .old-card { flex-basis: 46%; } }

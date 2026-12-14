@@ -216,7 +216,7 @@ document.querySelectorAll("[data-track]").forEach((section) => {
   const pair = [new Audio(), new Audio()];
   pair.forEach((audio) => {
     audio.preload = "none";
-    audio.src = "media/music-" + section.dataset.track + ".mp3?v=2";
+    audio.src = "media/music-" + section.dataset.track + ".mp3?v=3";
     audio.volume = canFade ? 0 : 1;
     audio.loop = !canFade;
   });
@@ -333,8 +333,8 @@ document.querySelectorAll("[data-clip]").forEach((button) => {
   button.addEventListener("click", () => {
     const number = button.dataset.clip;
     viewerVideo.poster = "media/poster-" + number + ".jpg";
-    viewerVideo.src = "media/loop-" + number + ".mp4";
-    viewerMusic.src = "media/music-" + (button.dataset.music || number) + ".mp3?v=2";
+    viewerVideo.src = "media/loop-" + number + ".mp4" + (number === "3" ? "?v=10" : "");
+    viewerMusic.src = "media/music-" + (button.dataset.music || number) + ".mp3?v=3";
     viewerMusic.volume = MUSIC_VOLUME;
     viewer.showModal();
     startMusicTimer(); // fades out the sound of the page behind
@@ -365,4 +365,10 @@ document.querySelectorAll("[data-sell]").forEach((link) => {
   link.addEventListener("click", () => {
     document.getElementById("notes").value = `I have a ${link.dataset.sell} to sell.`;
   });
+});
+
+// The YouTube short has its own sound: switch the site's sound off when it is clicked.
+window.addEventListener("blur", () => {
+  const button = document.getElementById("sound-toggle");
+  if (document.activeElement?.closest(".yt-short") && button?.getAttribute("aria-pressed") === "true") button.click();
 });
